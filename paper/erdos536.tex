@@ -2,14 +2,20 @@
 
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{needspace}
+\usepackage{xurl}
 \usepackage{hyperref}
 
 \hypersetup{
   colorlinks=true,
   linkcolor=blue,
   citecolor=blue,
-  urlcolor=blue
+  urlcolor=blue,
+  pdftitle={A Quantitative Upper Bound for Sets Avoiding Equal Pairwise Least Common Multiples},
+  pdfauthor={Lasu Shin}
 }
+
+\raggedbottom
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -19,6 +25,7 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\E}{\mathbb{E}}
@@ -34,45 +41,45 @@
 \begin{document}
 
 \begin{abstract}
-Let $f(N)$ denote the maximum cardinality of a subset $A \subseteq \{1,\dots,N\}$ containing no three distinct elements $a,b,c$ with $\lcm(a,b) = \lcm(b,c) = \lcm(a,c)$ (Erd\H{o}s Problem \#536). Building on the one-band five-state balanced triple construction of Wang~(2026), who proved the qualitative bound $f(N) = o(N)$, we establish the first quantitative upper bound
+Let $f(N)$ denote the maximum cardinality of a subset $A \subseteq [N] := \{1,\dots,N\}$ containing no three distinct elements $a,b,c$ with $\lcm(a,b) = \lcm(b,c) = \lcm(a,c)$ (Erd\H{o}s Problem~\#536). Building on the one-band five-state balanced triple estimates of Wang's July~2026 manuscript proving $f(N) = o(N)$, we establish a quantitative upper bound with a power saving in $\log\log N$:
 \[
   f(N) \ll \frac{N}{(\log\log N)^c}
 \]
-for an absolute constant $c > 0$. The key new ingredients are: (i)~truncating the one-band balanced triple law and filling the unused marginal mass with constant triples so that a single band per coordinate achieves the exact target multiplicative marginal without alternative-band averaging or unit-exponent deletion; (ii)~averaging the Ellenberg--Gijswijt cap-set bound over the resulting random active cube dimension against a moving cutoff anchored at the minimum cube vertex; and (iii)~a uniform even-degree Bonferroni sieve transferring the weighted capacity bound directly to $[N]$ as the prime set grows with $N$.
+as $N \to \infty$, for an absolute constant $c > 0$. The key new ingredients are: (i)~truncating the one-band balanced triple law where all three root densities are at most $6K$ and filling the unused marginal mass with constant triples so that a single band per coordinate achieves the exact target multiplicative marginal without alternative-band averaging or unit-exponent deletion; (ii)~averaging the Ellenberg--Gijswijt cap-set bound over the resulting random active cube dimension against a moving cutoff anchored at the minimum cube vertex; and (iii)~a uniform even-degree Bonferroni sieve transferring the weighted capacity bound directly to $[N]$ as the prime set grows with~$N$.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-Call a set $A \subseteq \N$ \emph{safe} (or \emph{LCM-triangle-free}) if it contains no three distinct elements $a,b,c \in A$ satisfying
+Call a set $A \subseteq \Z_{>0}$ \emph{safe} (or \emph{LCM-triangle-free}) if it contains no three distinct elements $a,b,c \in A$ satisfying
 \begin{equation}\label{eq:lcm-tri}
   \lcm(a,b) = \lcm(b,c) = \lcm(a,c).
 \end{equation}
-Let $f(N)$ be the maximum cardinality of a safe subset of $\{1,\dots,N\}$. Erd\H{o}s~\cite{Er64,Er70,Er73} asked to estimate $f(N)$ and in particular whether $f(N) = o(N)$ (listed as Problem~\#536 in~\cite{Bloom536}). Interestingly, Erd\H{o}s~\cite{Er70} showed that the analogous quantity for four elements with equal pairwise least common multiples satisfies $f_4(N) \gg N$, so $k=3$ is the critical threshold for natural density.
+For $N \ge 1$, write $[N] := \{1,\dots,N\}$ and let $f(N)$ be the maximum cardinality of a safe subset of~$[N]$. Erd\H{o}s~\cite[p.~646]{Er64}, \cite[p.~124]{Er70}, \cite[p.~124]{Er73} asked to estimate $f(N)$ and in particular whether $f(N) = o(N)$ (listed as Problem~\#536 in~\cite{Bloom536}). By contrast, Erd\H{o}s~\cite{Er62} showed (with a proof in~\cite{Er70}) that the analogous maximum size of a subset of $[N]$ with no four distinct elements sharing equal pairwise least common multiples is $\gg N$. Thus three and four give different density behavior.
 
-On the lower-bound side, Abbott and Gardner~\cite{AbGa67} proved $f(N) \ge (1-o(1))(\log\log N)N/\log N$, which was improved in forum notes on~\cite{Bloom536} by Weisenberg to $(\log\log N)^{\omega(N)}N/\log N$ and by Korsky to $N/(\log N)^{1-1/e+o(1)}$. We also note in passing that any subset of $(N/2,N]$ whose elements have no two coprime divisors $u < v < 2u$ is automatically safe (since $a=txy, b=txz, c=tyz \in (N/2,N]$ with $x<y<z$ forces $x<y<z<2x$), which by Maier--Tenenbaum divisor-spacing estimates~\cite{MT84,HT88} gives $f(N) \gg N/((\log N)^{\beta}(\log\log N)^{9/2})$ with $\beta = 1 - (1+\log\log 3)/\log 3 \approx 0.004155$. For the harmonic-sum analogue (Erd\H{o}s Problem~\#856), Tang and Zhang~\cite{TZ25} established polylogarithmic bounds tied to the Erd\H{o}s--Szemer\'edi sunflower capacity.
+On the lower-bound side, Abbott and Gardner~\cite[(11)]{AbGa67} proved $f(N) \ge (1-o(1))(\log\log N)N/\log N$. In the discussion thread~\cite{Bloom536Thread}, Weisenberg sketched $f(N) \gg (\log\log N)^{h(N)}N/\log N$ for some $h(N) \to \infty$, and Korsky sketched $f(N) \ge N/(\log N)^{1-1/e+o(1)}$. We also note that any subset of $(N/2, N]$ whose elements have no two coprime divisors $u < v < 2u$ is automatically safe: if $a,b,c \in (N/2,N]$ satisfy~\eqref{eq:lcm-tri} with common least common multiple~$L$, then $L/a, L/b, L/c$ are pairwise coprime; ordering them as $x < y < z$, the smallest of $a,b,c$ is divisible by $x$ and~$y$, while the ratio of largest to smallest gives $z/x < 2$, so $x < y < 2x$. By a theorem of Stef~\cite{Stef92} on the exceptional set in Erd\H{o}s's divisor-propinquity problem (passing to a dyadic interval at the cost of a factor $O(\log\log N)$), this gives $f(N) \ge N/(\log N)^{\beta+o(1)}$, where $\beta = 1 - (1+\log\log 3)/\log 3 \approx 0.004155$, substantially improving the exponent $1-1/e \approx 0.6321$. For the harmonic-weight analogue (Erd\H{o}s Problem~\#856), Tang and Zhang~\cite{TZ25} prove a polylogarithmic lower bound and relate both upper and lower bounds to the Erd\H{o}s--Szemer\'edi sunflower capacity.
 
-On the upper-bound side, elementary finite-prime fibre arguments (following~\cite{Bloom536}) give explicit constant-density bounds down to $0.7845 N$. In July 2026, Shouqiao Wang~\cite{Wang26} resolved the qualitative question $f(N) = o(N)$ (with a Lean~4 formalization) by reducing positive density to a finite-prime weighted capacity, deleting unit prime exponents, and constructing balanced $\F_3^H$ pair-product cubes on $HM$ disjoint prime bands so that the polynomial-method cap-set bound~\cite{EG17} applies. Because Wang's proof flattens the conditioned word marginals to total-variation error $O(\varepsilon/H)$ by averaging over $M \gg H^2/\varepsilon^2$ alternative bands per coordinate, and each band requires a geometric scale jump $T_{i+1} \ge T_i^{1/\theta}$, that mechanism is inherently qualitative (yielding at best an iterated-logarithmic rate $\sim N/(\log\log\log N)^{1/2}$).
+On the upper-bound side, Weisenberg sketched $f(N) \le (221/225+o(1))N$~\cite{Bloom536}, and a computer-assisted finite-prime calculation reported in the discussion thread~\cite{Bloom536Thread} (7~September~2026) gives $f(N) \le (0.7845+o(1))N$. In July~2026, Shouqiao Wang~\cite{Wang26} posted a manuscript proving $f(N) = o(N)$, accompanied by a Lean~4 development verifying components of the proof. Wang reduces positive density to a finite-prime weighted capacity, deletes unit prime exponents, and constructs balanced $\F_3^H$ pair-product cubes on $HM$ disjoint prime bands so that the polynomial-method cap-set theorem~\cite{EG17} applies. Wang's alternative-band averaging bounds the whole-word $L^1$ marginal error by $H\sqrt{K/M}$, using $HM$ separated bands; Wang chooses $H$ and $M$ before the prime cutoff and does not state a quantitative rate in~$N$.
 
-Our main result removes the alternative-band bottleneck and gives the first quantitative power saving in $\log\log N$.
+Our main result removes the alternative-band averaging and unit-exponent deletion to give a quantitative upper bound with a power saving in $\log\log N$.
 
 \begin{theorem}\label{thm:main}
-There exists an absolute constant $c > 0$ such that
+There exists an absolute constant $c > 0$ such that, for all sufficiently large integers~$N$,
 \[
   f(N) \ll \frac{N}{(\log\log N)^c}.
 \]
 \end{theorem}
 
 \subsection*{Attribution and overview of new ingredients}
-The proof builds directly on the one-band five-state balanced triple law and its matching first- and second-moment estimates due to Wang~\cite{Wang26} (which we include in self-contained form in Section~\ref{sec:oneband} for our fixed window $\eta(T)=1/\log T$, using only the classical prime number theorem with de la Vall\'ee Poussin error term), together with the pair-product cube reduction and the Ellenberg--Gijswijt cap-set theorem~\cite{EG17}. The new contributions of the present paper are:
+Wang's five-state law and first- and second-moment estimates are the starting point of our proof~\cite[\S\S5--6]{Wang26}. Section~\ref{sec:oneband} reproduces these estimates for the fixed window $\eta(T) = 1/\log T$ using only the classical prime number theorem with de la Vall\'ee Poussin's error term~\cite{MV07}. The pair-product cube reduction and the use of the Ellenberg--Gijswijt cap-set theorem~\cite{EG17} likewise follow~\cite[\S4]{Wang26}. The new contributions of the present paper are:
 \begin{enumerate}
-  \item \textbf{Exact-marginal completion with one band per coordinate (Section~\ref{sec:completion}).} Instead of averaging over $M$ alternative bands to reduce marginal bias, we truncate the symmetric one-band triple law where the root density exceeds $6K$, scale by $1/(12K)$ so that its marginal is dominated pointwise by the full multiplicative measure $\gamma_Q$ (bypassing Wang's unit-exponent deletion), and fill the remaining mass with constant triples $(q,q,q)$. This achieves \emph{exact} marginals $\gamma_Q$ on every coordinate while keeping each band active with absolute probability $\ge 1/(24K)$.
-  \item \textbf{Random-dimension cap-set and min-vertex moving cutoff (Section~\ref{sec:cubes}).} Taking $k$ independent completed bands yields a cube of random active dimension $D \in \{0,\dots,k\}$. Drawing a single moving cutoff $X$ with density $m\1_{x\ge m}\,dx/x^2$ anchored at $m = \min_\omega v_\omega$ gives exact cancellation $(\delta_P/q)\cdot q = \delta_P$ and yields $C(P) \le 3e^B \rho^k$ with $\rho < 1$.
-  \item \textbf{Uniform Bonferroni sieve on $[N]$ (Section~\ref{sec:sieve}).} An even-degree Bonferroni bound of degree $J = 2\lceil 5\log\log N\rceil$ transfers $C(P)$ uniformly to $f(N)$ for any prime set $P \subseteq \{p \le \exp(\sqrt{\log N})\}$, allowing $k = (\log\log\log N)/\log 200 + O(1)$ bands (Section~\ref{sec:placement}) and giving Theorem~\ref{thm:main}.
+  \item \textbf{Exact-marginal completion with one band per coordinate (Section~\ref{sec:completion}).} Instead of averaging over $M$ alternative bands to reduce marginal bias, we retain a triple only when $g_T(q_r) \le 6K$ for each $r \in \{0,1,2\}$, scale by $1/(12K)$ so that its marginal is dominated pointwise by the full multiplicative measure $\gamma_Q$ (bypassing Wang's unit-exponent deletion), and fill the remaining mass with constant triples $(q,q,q)$. This achieves \emph{exact} marginals $\gamma_Q$ on every coordinate while keeping each band active with absolute probability $\ge 1/(24K)$.
+  \item \textbf{Random-dimension cap-set and min-vertex moving cutoff (Section~\ref{sec:cubes}).} Taking $k$ independent completed bands yields a cube of random active dimension $D \in \{0,\dots,k\}$. Given the cube, drawing a single cutoff $X$ with density $x \mapsto m\1_{x\ge m}/x^2$ anchored at $m = \min_\omega v_\omega$ (modifying Wang's maximum-anchored cutoff~\cite[\S4]{Wang26}) combines $m \ge e^{-B} v_\omega$ with the exact cancellation $(\delta_P/q)\cdot q = \delta_P$ to yield $C(P) \le 3e^B \rho^k$ with $\rho < 1$.
+  \item \textbf{Uniform Bonferroni sieve on $[N]$ (Section~\ref{sec:sieve}).} An even-degree Bonferroni bound of degree $J = 2\lceil 5\log\log N\rceil$ transfers $C(P)$ uniformly to $f(N)$ for any finite set of primes $P \subseteq \{p \text{ prime} : p \le \exp(\sqrt{\log N})\}$, allowing $k = (\log\log\log N)/\log 200 + O(1)$ bands (Section~\ref{sec:placement}) and yielding Theorem~\ref{thm:main}.
 \end{enumerate}
 
-The core finite theorems of Sections~\ref{sec:completion}--\ref{sec:sieve} have been formalized in Lean~4 without \texttt{sorry} or custom axioms (see Section~\ref{sec:lean}).
+Finite-support versions of the main combinatorial steps of Sections~\ref{sec:completion}--\ref{sec:sieve} have been checked in Lean~4, with the cap-set theorem and the rough-number sieve bound~\eqref{eq:bonf} taken as explicit hypotheses (see Section~\ref{sec:lean}).
 
 \section{Notation and the one-band input}\label{sec:setup}
 
@@ -90,10 +97,15 @@ Fix $\theta := 1/200$ and $\eta(T) := 1/\log T$. For $T > 1$, define the prime b
 \]
 The following one-band proposition is a fixed-window specialization of Wang's five-state balanced triple estimates~\cite[\S\S5--6]{Wang26}; a self-contained proof is given in Section~\ref{sec:oneband}.
 
+\Needspace{10\baselineskip}
 \begin{proposition}[One-band balanced triple law, cf.~\cite{Wang26}]\label{prop:oneband}
 There exist absolute constants $K \ge 1$ and $T_* \ge e^2$ such that for every $T \ge T_*$ there is a symmetric probability law $\nu_T$ on labelled triples $(q_0, q_1, q_2) \in \cM_{Q(T)}^3$ with the following properties:
 \begin{enumerate}
-  \item Every triple in the support of $\nu_T$ has the pair-product form $(c_0 yz, c_0 xz, c_0 xy)$ where $c_0, x, y, z \in \cM_{Q(T)}$ are squarefree with pairwise disjoint prime supports and $x, y, z > 1$.
+  \item Every triple in the support of $\nu_T$ has the pair-product form
+  \[
+    (q_0, q_1, q_2) = (c_0 yz,\, c_0 xz,\, c_0 xy),
+  \]
+  where the factors $c_0, x, y, z \in \cM_{Q(T)}$ are squarefree with pairwise disjoint prime supports and $x, y, z > 1$.
   \item Every triple in the support of $\nu_T$ satisfies $\max_{r,s} |\log q_r - \log q_s| \le \eta(T)$.
   \item The common marginal of $q_0, q_1, q_2$ under $\nu_T$ has density $g_T$ with respect to $\mu_{Q(T)}$ satisfying
   \begin{equation}\label{eq:L2}
@@ -108,14 +120,18 @@ There exist absolute constants $K \ge 1$ and $T_* \ge e^2$ such that for every $
 Let $T \ge T_*$ and $Q = Q(T)$, and let $\nu_T, g_T, K$ be as in Proposition~\ref{prop:oneband}. There exists a probability law $\widetilde{\nu}_Q$ on $\cM_Q^3$ such that:
 \begin{enumerate}
   \item Each of the three coordinate marginals of $\widetilde{\nu}_Q$ is \emph{identically} $\gamma_Q$.
-  \item $\widetilde{\nu}_Q$ is a mixture of an \emph{active} subprobability $\tau_Q$ of total mass $a_Q \ge 1/(24K)$ supported on triples from $\operatorname{supp}(\nu_T)$, and a \emph{constant} subprobability supported on diagonal triples $(q,q,q) \in \cM_Q^3$.
+  \item $\widetilde{\nu}_Q = \tau_Q + \sigma_Q$, where $\tau_Q$ is an \emph{active} subprobability of total mass $a_Q \ge 1/(24K)$ supported on triples from $\operatorname{supp}(\nu_T)$, and $\sigma_Q$ is a subprobability supported on diagonal triples $(q,q,q) \in \cM_Q^3$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $E := \{(q_0,q_1,q_2) \in \cM_Q^3 : g_T(q_r) \le 6K \text{ for all } r \in \{0,1,2\}\}$. For each fixed $r \in \{0,1,2\}$, Markov's inequality and~\eqref{eq:L2} give
+Extend $g_T$ to all of $\cM_Q$ by setting $g_T(q) := 0$ whenever $q$ is not squarefree, and put
 \[
-  \nu_T\bigl(g_T(q_r) > 6K\bigr)
+  E := \{(q_0,q_1,q_2) \in \cM_Q^3 : g_T(q_r) \le 6K \text{ for all } r \in \{0,1,2\}\}.
+\]
+For each fixed $r \in \{0,1,2\}$, Markov's inequality and~\eqref{eq:L2} give
+\[
+  \nu_T\bigl(\{(q_0,q_1,q_2) : g_T(q_r) > 6K\}\bigr)
   = \int_{g_T > 6K} g_T\,d\mu_Q
   \le \frac{1}{6K}\int g_T^2\,d\mu_Q
   \le \frac{1}{6}.
@@ -132,7 +148,7 @@ Now compare $\mu_Q$ with $\gamma_Q$: for squarefree $q \in \cM_Q$, $\gamma_Q(q) 
   \ge \prod_{n=2}^{\infty}\Bigl(1 - \frac{1}{n^2}\Bigr)
   = \frac{1}{2},
 \]
-we obtain $h_Q(q) \le \frac{1}{2}\mu_Q(q) \le \gamma_Q(q)$ pointwise for all $q \in \cM_Q$. Hence $\gamma_Q - h_Q$ is a nonnegative measure of mass $1 - a_Q$. Adding the pushforward of $\gamma_Q - h_Q$ under the diagonal map $q \mapsto (q,q,q)$ to $\tau_Q$ yields a probability law $\widetilde{\nu}_Q$ whose three coordinate marginals are all identically $h_Q + (\gamma_Q - h_Q) = \gamma_Q$.
+we obtain $h_Q(q) \le \frac{1}{2}\mu_Q(q) \le \gamma_Q(q)$ pointwise for all $q \in \cM_Q$. Hence $\gamma_Q - h_Q$ is a nonnegative measure of mass $1 - a_Q$. Let $\sigma_Q$ be the pushforward of $\gamma_Q - h_Q$ under the diagonal map $q \mapsto (q,q,q)$. Then $\widetilde{\nu}_Q := \tau_Q + \sigma_Q$ is a probability law on $\cM_Q^3$ whose three coordinate marginals are all identically $h_Q + (\gamma_Q - h_Q) = \gamma_Q$.
 \end{proof}
 
 \section{Random-dimension cap-set and the moving cutoff}\label{sec:cubes}
@@ -141,10 +157,10 @@ For any finite prime set $P$, let $b_P(x)$ denote the maximum cardinality of a s
 \[
   C(P) := \delta_P \int_1^\infty \frac{b_P(x)}{x^2}\,dx.
 \]
-Note that $b_P(x)$ is constant on each interval $[n, n+1)$ ($n \in \N$), and setting $\Delta b_P(d) := b_P(d) - b_P(d-1) \ge 0$ (with $b_P(0) = 0$) gives $C(P) = \delta_P \sum_{d \ge 1} \Delta b_P(d)/d$.
+Since $b_P(x) \le \sum_{q \in \cM_P} \1_{q \le x}$, Tonelli's theorem gives $C(P) \le \delta_P \sum_{q \in \cM_P} q^{-1} = 1$. Moreover, $b_P(x)$ is constant on each interval $[n, n+1)$ ($n \in \Z_{\ge 1}$); setting $\Delta b_P(d) := b_P(d) - b_P(d-1) \ge 0$ (with $b_P(0) = 0$) and applying Tonelli to $b_P(x) = \sum_{d \ge 1} \Delta b_P(d)\1_{x \ge d}$ yields $C(P) = \delta_P \sum_{d \ge 1} \Delta b_P(d)/d$.
 
 \begin{proposition}\label{prop:capacity}
-Let $T_1, \dots, T_k \ge T_*$ be such that the bands $Q_i := Q(T_i)$ ($1 \le i \le k$) are pairwise disjoint, and set $P := \bigcup_{i=1}^k Q_i$ and $B := \sum_{i=1}^k \eta(T_i)$. Let $\kappa := \frac{7}{12} \cdot 2^{2/3} < 0.926$ be the Ellenberg--Gijswijt cap-set constant~\cite{EG17}, and set $\rho := 1 - \frac{1-\kappa}{24K} < 1$. Then
+Let $T_1, \dots, T_k \ge T_*$ be such that the bands $Q_i := Q(T_i)$ ($1 \le i \le k$) are pairwise disjoint, and set $P := \bigcup_{i=1}^k Q_i$ and $B := \sum_{i=1}^k \eta(T_i)$. Let $\kappa := \frac{7}{12} \cdot 2^{2/3} < 0.926$, so that cap sets in $\F_3^n$ have size at most $3(3\kappa)^n$ (taking $t = 1/2$ in the bound $3\min_{0<t<1}((1+t+t^2)t^{-2/3})^n$ of Ellenberg and Gijswijt~\cite{EG17}, as in~\cite[\S2]{Wang26}), and set $\rho := 1 - \frac{1-\kappa}{24K} < 1$. Then
 \begin{equation}\label{eq:capacity-bound}
   C(P) \le 3 e^B \rho^k.
 \end{equation}
@@ -155,15 +171,15 @@ Sample triples $(q_{i,0}, q_{i,1}, q_{i,2}) \sim \widetilde{\nu}_{Q_i}$ independ
 \[
   v_\omega := \prod_{i=1}^k q_{i,\omega_i} \in \cM_P.
 \]
-Because the bands $Q_i$ are pairwise disjoint and each $q_{i,\omega_i}$ has exact marginal $\gamma_{Q_i}$, every fixed word $\omega \in \F_3^k$ has exact law $\gamma_P$.
+Because the bands $Q_i$ are pairwise disjoint and the triples are independent with exact coordinate marginals $\gamma_{Q_i}$, the vertex $v_\omega$ has exact law $\gamma_P$ for every fixed $\omega \in \F_3^k$.
 
-Let $I_{\mathrm{act}} \subseteq \{1,\dots,k\}$ be the random set of indices $i$ where the $i$-th triple is active, and let $D := |I_{\mathrm{act}}|$. Fix a realization of the cube. Projecting $\omega \mapsto (\omega_i)_{i \in I_{\mathrm{act}}}$ identifies the cube with $\F_3^D$, with every word in $\F_3^D$ repeated with the same multiplicity $3^{k-D}$. Since the bands are disjoint and active triples have distinct entries $(c_{0,i} y_i z_i, c_{0,i} x_i z_i, c_{0,i} x_i y_i)$ with $x_i,y_i,z_i > 1$ pairwise coprime, the map $\F_3^D \to \cM_P$ is injective by unique factorization. Moreover, any nontrivial affine line $\{\omega, \omega', \omega''\} \subset \F_3^D$ varies in at least one active coordinate (where it hits the three distinct pair-products) and is constant in all other coordinates (contributing a common factor), so $\{v_\omega, v_{\omega'}, v_{\omega''}\}$ is an LCM-triangle (cf.~\cite[\S4]{Wang26}). By the Ellenberg--Gijswijt cap-set theorem~\cite{EG17}, any safe subset $F \subseteq \cM_P$ contains at most $3(3\kappa)^D$ of the $3^D$ distinct active vertices, hence at most a fraction $3\kappa^D$ of all $3^k$ vertices $v_\omega$ (this also holds trivially when $D = 0$).
+Let $I_{\mathrm{act}} \subseteq \{1,\dots,k\}$ be the random set of indices $i$ where the $i$-th triple is active, and let $D := |I_{\mathrm{act}}|$. Fix a realization of the cube. Projecting $\omega \mapsto \omega|_{I_{\mathrm{act}}} \in \F_3^{I_{\mathrm{act}}}$ identifies the cube with $\F_3^{I_{\mathrm{act}}} \cong \F_3^D$, with every projected word repeated with the same multiplicity $3^{k-D}$. Since the bands are disjoint and active triples have distinct entries $(c_{0,i} y_i z_i, c_{0,i} x_i z_i, c_{0,i} x_i y_i)$ with $x_i,y_i,z_i > 1$ pairwise coprime, the map $\F_3^{I_{\mathrm{act}}} \to \cM_P$ is injective by unique factorization. Consider any nontrivial affine line in $\F_3^{I_{\mathrm{act}}}$. In each coordinate $i \in I_{\mathrm{act}}$ the three words are either all equal or take all three labels in $\F_3$, and at least one coordinate varies. In a varying coordinate each of the three pairwise LCMs is $c_{0,i} x_i y_i z_i$; in a fixed coordinate it is the common entry. Multiplying over the disjoint prime bands yields equal global pairwise LCMs, and injectivity yields three distinct vertices, hence an LCM-triangle (cf.~\cite[\S4]{Wang26}). By~\cite{EG17}, any safe subset $F \subseteq \cM_P$ contains at most $3(3\kappa)^D$ of the $3^D$ distinct active vertices, hence at most a fraction $3\kappa^D$ of all $3^k$ vertices $v_\omega$ (which also holds trivially when $D = 0$).
 
-For each $x \ge 1$, choose a safe extremizer $F_x \subseteq \cM_P \cap [1,x]$ of size $|F_x| = b_P(x)$, constant on each $[n,n+1)$. Given the realized cube, set $m := \min_{\omega \in \F_3^k} v_\omega$. Since each active band has log-range at most $\eta(T_i)$ and each constant band has log-range $0$, every vertex satisfies
+For each $x \ge 1$, choose a safe extremizer $F_x \subseteq \cM_P \cap [1,x]$ of size $|F_x| = b_P(x)$, constant on each $[n,n+1)$. Given the realized cube, set $m := \min_{\omega \in \F_3^k} v_\omega$. Since each active band has log-range at most $\eta(T_i)$ and each constant band has log-range~$0$, every vertex satisfies
 \[
   m \le v_\omega \le e^B m \qquad (\omega \in \F_3^k).
 \]
-Draw a single cutoff $X$ for the entire cube with probability density $m\1_{x \ge m}\,dx/x^2$. For every fixed $\omega \in \F_3^k$, since $v_\omega \in F_x$ implies $x \ge v_\omega \ge m$, Tonelli's theorem and the exact marginal $v_\omega \sim \gamma_P$ yield
+Conditioned on the realized cube, draw a single cutoff $X$ for the entire cube with density $x \mapsto m\1_{x \ge m}/x^2$. (This modifies Wang's joint cube--cutoff law~\cite[\S4]{Wang26}, which is anchored at the maximum vertex.) For every fixed $\omega \in \F_3^k$, since $v_\omega \in F_x$ implies $x \ge v_\omega \ge m$, Tonelli's theorem and the exact marginal $v_\omega \sim \gamma_P$ yield
 \begin{align*}
   \Pp(v_\omega \in F_X)
   &= \E\!\left[m \int_{v_\omega}^\infty \1_{v_\omega \in F_x}\,\frac{dx}{x^2}\right]
@@ -183,6 +199,7 @@ Averaging over all $\omega \in \F_3^k$ and applying the pointwise cap-set bound 
 
 \section{Uniform finite-prime transfer via Bonferroni sieve}\label{sec:sieve}
 
+\Needspace{10\baselineskip}
 \begin{proposition}\label{prop:sieve}
 Let $N$ be sufficiently large, $y := \exp(\sqrt{\log N})$, and let $P \subseteq \{p \text{ prime} : p \le y\}$ be arbitrary. Then
 \begin{equation}\label{eq:sieve-transfer}
@@ -191,19 +208,20 @@ Let $N$ be sufficiently large, $y := \exp(\sqrt{\log N})$, and let $P \subseteq 
 \end{proposition}
 
 \begin{proof}
-Write every $n \in \{1,\dots,N\}$ uniquely as $n = mq$ with $q \in \cM_P$ and $\gcd(m, \prod_{p\in P} p) = 1$. The average of $\log q$ over $n \le N$ satisfies
+Write every $n \in [N]$ uniquely as $n = r(n) q(n)$ with $q(n) \in \cM_P$ and $\gcd(r(n), \prod_{p\in P} p) = 1$. By partial summation from Chebyshev's estimate, $\sum_{p \le y} \frac{\log p}{p-1} \ll \log y$, so the average of $\log q(n)$ over $n \in [N]$ satisfies
 \[
   \frac{1}{N}\sum_{n=1}^N \log q(n)
   \le \sum_{p \in P}\sum_{j \ge 1}\frac{\log p}{p^j}
+  = \sum_{p \in P}\frac{\log p}{p - 1}
   \ll \log y = \sqrt{\log N}.
 \]
-By Markov's inequality, the number of $n \le N$ with $q(n) > \sqrt{N}$ is $O(N/\sqrt{\log N})$.
+Setting $E_N := \#\{n \in [N] : q(n) > \sqrt{N}\}$, Markov's inequality yields $E_N = O(N/\sqrt{\log N})$.
 
-Let $R_P(t) := \#\{m \le t : p \nmid m \text{ for all } p \in P\}$. We claim that for all $t \ge \sqrt{N}$ (and $N$ sufficiently large),
+Let $R_P(t) := \#\{r \in \Z_{>0} : r \le t,\ \gcd(r, \prod_{p\in P} p) = 1\}$. We claim that for all $t \ge \sqrt{N}$ (and $N$ sufficiently large),
 \begin{equation}\label{eq:bonf}
   R_P(t) \le 3\delta_P t.
 \end{equation}
-Let $L := \log\log N$, $S := \sum_{p \in P} p^{-1} \le L$ (by Mertens' estimate, since $\log\log y = \frac{1}{2}L$), and choose the even Bonferroni degree $J := 2\lceil 5L\rceil$. Truncated inclusion--exclusion gives
+Put $L := \log\log N$, $S := \sum_{p \in P} p^{-1} \le L$ (by Mertens' estimate, since $\log\log y = \frac{1}{2}L$), and choose the even Bonferroni degree $J := 2\lceil 5L\rceil$. Truncated inclusion--exclusion gives
 \[
   R_P(t)
   \le \sum_{\substack{I \subseteq P \\ |I| \le J}} (-1)^{|I|} \left\lfloor \frac{t}{\prod_{p \in I} p} \right\rfloor
@@ -217,26 +235,27 @@ The second sum is at most $(J+1)y^J = (J+1)\exp((10L + O(1))\sqrt{\log N}) = N^{
   \le 2\left(\frac{e}{10}\right)^{J+1}
   = o(e^{-L}).
 \]
-Since $\delta_P \gg e^{-S} \ge e^{-L}$, both errors are $o(\delta_P t)$ uniformly for $t \ge \sqrt{N}$, proving~\eqref{eq:bonf}.
+Since $\log \delta_P = \sum_{p \in P} \log(1 - p^{-1}) = -S + O(\sum_p p^{-2}) = -S + O(1)$, we have $\delta_P \gg e^{-S} \ge e^{-L}$ with an absolute implied constant. Hence both errors are $o(\delta_P t)$ uniformly for $t \ge \sqrt{N}$, proving~\eqref{eq:bonf}.
 
-Now let $A \subseteq \{1,\dots,N\}$ be safe. For each fixed $m$ coprime to $P$, the fibre $\{q \in \cM_P : mq \in A\}$ is safe because $\lcm(mq, mq') = m\lcm(q,q')$, so its intersection with $[1, \min(N/m,\sqrt{N})]$ has size at most $b_P(\min(N/m,\sqrt{N}))$. Summing over $m$, expanding $b_P(x) = \sum_{1 \le d \le x} \Delta b_P(d)$, and applying~\eqref{eq:bonf} to $t = N/d \ge \sqrt{N}$ gives
+Now let $A \subseteq [N]$ be safe. Write $(r, P) = 1$ as shorthand for $\gcd(r, \prod_{p\in P} p) = 1$. For each fixed $r$ with $(r, P) = 1$, the fibre $\{q \in \cM_P : rq \in A\}$ is safe because $\lcm(rq, rq') = r\lcm(q,q')$, so its intersection with $[1, \min(N/r,\sqrt{N})]$ has size at most $b_P(\min(N/r,\sqrt{N}))$. Summing over $r$, expanding $b_P(x) = \sum_{1 \le d \le x} \Delta b_P(d)$, and applying~\eqref{eq:bonf} to $t = N/d \ge \sqrt{N}$ gives
 \begin{align*}
   |A|
-  &\le O\!\left(\frac{N}{\sqrt{\log N}}\right) + \sum_{\substack{m \le N \\ (m,P)=1}} b_P\bigl(\min(N/m, \sqrt{N})\bigr) \\
-  &= O\!\left(\frac{N}{\sqrt{\log N}}\right) + \sum_{1 \le d \le \sqrt{N}} \Delta b_P(d)\, R_P(N/d) \\
-  &\le O\!\left(\frac{N}{\sqrt{\log N}}\right) + 3N \delta_P \sum_{d \ge 1} \frac{\Delta b_P(d)}{d}
-   = O\!\left(\frac{N}{\sqrt{\log N}}\right) + 3NC(P). \qedhere
+  &\le E_N + \sum_{\substack{1 \le r \le N \\ (r,P)=1}} b_P\bigl(\min(N/r, \sqrt{N})\bigr) \\
+  &= E_N + \sum_{1 \le d \le \sqrt{N}} \Delta b_P(d)\, R_P(N/d) \\
+  &\le E_N + 3N \delta_P \sum_{d \ge 1} \frac{\Delta b_P(d)}{d}
+   = 3NC(P) + O\!\left(\frac{N}{\sqrt{\log N}}\right). \qedhere
 \end{align*}
 \end{proof}
 
-\section{Band placement and proof of Theorem~\ref{thm:main}}\label{sec:placement}
+\section{Band placement and proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1}}\label{sec:placement}
 
+\Needspace{12\baselineskip}
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Let $T_* \ge e^2$ and $K \ge 1$ be the absolute constants from Proposition~\ref{prop:oneband}. For $N$ sufficiently large, set $y = \exp(\sqrt{\log N})$ and $L = \log\log N$, and define the scales
 \[
   T_i := T_*^{200^{i-1}} \qquad (i = 1, 2, \dots, k),
 \]
-taking $k$ maximal such that $T_k \le \log y = \sqrt{\log N}$. Because $T_{i+1}^\theta = T_{i+1}^{1/200} = T_i$ and the lower endpoint of $Q(T_{i+1}) = \{p : e^{T_{i+1}^\theta} < p \le e^{T_{i+1}}\}$ is open, the bands $Q_1, \dots, Q_k$ are pairwise disjoint subsets of $\{p \le y\}$. Their total log-range satisfies
+taking $k$ maximal such that $T_k \le \log y = \sqrt{\log N}$. Because $T_{i+1}^\theta = T_{i+1}^{1/200} = T_i$ and the lower endpoint of $Q(T_{i+1}) = \{p \text{ prime} : e^{T_{i+1}^\theta} < p \le e^{T_{i+1}}\}$ is open, the bands $Q_1, \dots, Q_k$ are pairwise disjoint subsets of $\{p \text{ prime} : p \le y\}$. Their total log-range satisfies
 \[
   B = \sum_{i=1}^k \frac{1}{\log T_i}
     = \frac{1}{\log T_*}\sum_{i=0}^{k-1} 200^{-i}
@@ -251,12 +270,12 @@ Since $200^{k-1} \log T_* \le \log\log y = \frac{1}{2}L < 200^k \log T_*$, we ha
 \]
 \end{proof}
 
-\section{Self-contained proof of Proposition~\ref{prop:oneband}}\label{sec:oneband}
+\section{Self-contained proof of \texorpdfstring{Proposition~\ref{prop:oneband}}{Proposition 2.1}}\label{sec:oneband}
 
 For completeness, we record the proof of Proposition~\ref{prop:oneband} for our fixed window $\eta(T) = 1/\log T$, following Wang's five-state coupling, lower prefix profiles, and two-pivot rank deletion~\cite[\S\S5--6]{Wang26}.
 
 \subsection*{Prime estimates}
-Write $w := \eta(T)/T = 1/(T\log T)$, $u_p := (\log p)/T$, $s_p := -\log u_p$, and $\lambda := (1-\theta)\log T$, so $u_p \in (T^{\theta-1}, 1]$ and $s_p \in [0, \lambda)$ for $p \in Q(T)$. By the classical prime number theorem with de la Vall\'ee Poussin error term, $\sum_{p \le x} 1/p = \log\log x + M + O(e^{-c_1\sqrt{\log x}})$. Since every $p \in Q(T)$ has $\log p > T^\theta$, subtracting endpoints gives, uniformly for every interval $I = [r, t] \subseteq [T^{\theta-1}, 1]$,
+Write $w := \eta(T)/T = 1/(T\log T)$, $u_p := (\log p)/T$, $s_p := -\log u_p$, and $\lambda := (1-\theta)\log T$, so $u_p \in (T^{\theta-1}, 1]$ and $s_p \in [0, \lambda)$ for $p \in Q(T)$. By partial summation from the classical prime number theorem with de la Vall\'ee Poussin's error term~\cite[Ch.~2 and Ch.~6]{MV07}, $\sum_{p \le x} 1/p = \log\log x + M_0 + O(e^{-c_1\sqrt{\log x}})$. Since every $p \in Q(T)$ has $\log p > T^\theta$, subtracting endpoints gives, uniformly for every interval $I = [r, t] \subseteq [T^{\theta-1}, 1]$,
 \begin{equation}\label{eq:prime-mass}
   \sum_{\substack{p \in Q(T) \\ u_p \in I}} \frac{1}{p}
   = \log\!\left(\frac{t}{r}\right) + O\!\left(e^{-c_2 T^{\theta/2}}\right),
@@ -264,40 +283,47 @@ Write $w := \eta(T)/T = 1/(T\log T)$, $u_p := (\log p)/T$, $s_p := -\log u_p$, a
 where the error is $o(w^2)$ and the same formula holds with $1/p$ replaced by $1/(p+1)$ (total difference $O(e^{-T^\theta})$). In particular, any interval $I \subseteq [T^{\theta-1}, 1]$ of length $O(w)$ has reciprocal-prime mass $O(w/\inf I)$, and any interval of length $\asymp w$ in a fixed compact subset of $(0,1)$ has mass $\asymp w$.
 
 \subsection*{The five-state law and target event}
-Independently for each $p \in Q(T)$, assign $p$ to one of the four active labels $c, x, y, z$ each with probability $h_p := \frac{1}{3(p+1)}$, and to the unused label $0$ with probability $1 - 4h_p$. The three roots $q_0 = c \cup y \cup z$, $q_1 = c \cup x \cup z$, $q_2 = c \cup x \cup y$ (identified with their squarefree products) each have marginal $\mu_{Q(T)}$ prior to conditioning. Set $\alpha := 8/25$, $a := 23/25$, and choose a sufficiently large absolute constant $s_0 \ge 75$ below; note that $3\alpha = 24/25 < 1$, $a(1-\theta)\log 3 > 1.005 > 1$, and $3\lfloor \alpha s \rfloor \ge as$ for all $s \ge 75$.
+Independently for each $p \in Q(T)$, assign $p$ to one of the four active labels $c_0, x, y, z$ each with probability $h_p := \frac{1}{3(p+1)}$, and to the unused label $0$ with probability $1 - 4h_p$. Let $C, X, Y, Z \subseteq Q(T)$ be the random subsets of primes assigned labels $c_0, x, y, z$ respectively. The three root supports $S_0 := C \cup Y \cup Z$, $S_1 := C \cup X \cup Z$, and $S_2 := C \cup X \cup Y$ (with squarefree products $q_r := \prod_{p \in S_r} p$) each have marginal $\mu_{Q(T)}$ prior to conditioning. Set $\alpha := 8/25$, $a := 23/25$, and choose a sufficiently large absolute constant $s_0 \ge 75$ below; note that $3\alpha = 24/25 < 1$, $a(1-\theta)\log 3 > 1.005 > 1$, and $3\lfloor \alpha s \rfloor \ge as$ for all $s \ge 75$. Take $T_*$ large enough that $\lambda > s_0$ for all $T \ge T_*$.
 
-For each active label $\ell \in \{c,x,y,z\}$, let $U_\ell := \sum_{p \text{ labelled }\ell} u_p$ and let $N_\ell(s)$ count primes of label $\ell$ with $s_p \le s$. Define the symmetric event
+For each active label $\ell \in \{c_0, x, y, z\}$, let $U_\ell$ be the sum of $u_p$ over primes of label $\ell$, and let $N_\ell(s)$ count primes of label $\ell$ with $s_p \le s$. Define the symmetric event
 \[
-  B_T := \Bigl\{\max_{\ell,\ell' \in \{x,y,z\}} |U_\ell - U_{\ell'}| \le w\Bigr\}
-         \cap \bigcap_{\ell \in \{c,x,y,z\}} \bigcap_{s_0 \le s \le \lambda} \bigl\{N_\ell(s) \ge \lfloor \alpha s \rfloor\bigr\}.
+  \mathcal{B}_T := \Bigl\{\max_{\ell,\ell' \in \{x,y,z\}} |U_\ell - U_{\ell'}| \le w\Bigr\}
+         \cap \bigcap_{\ell \in \{c_0,x,y,z\}} \bigcap_{s_0 \le s \le \lambda} \bigl\{N_\ell(s) \ge \lfloor \alpha s \rfloor\bigr\}.
 \]
-Conditioning the five-state law on $B_T$ produces the symmetric triple law $\nu_T$ of Proposition~\ref{prop:oneband} (since $N_\ell(s_0) \ge \lfloor 8s_0/25\rfloor \ge 24$, all petals are nonempty, and $Tw = \eta(T)$). Write $\beta := \Pp(B_T)$ and $H(S) := \Pp(B_T \mid q_0 = S)$ for $S \subseteq Q(T)$; then $g_T(S) = H(S)/\beta$, so~\eqref{eq:L2} reduces to proving $\beta \gg w^2$ and $\E_{\mu_{Q(T)}}[H(S)^2] \ll w^4$.
+Conditioning the five-state law on $\mathcal{B}_T$ produces the symmetric triple law $\nu_T$ of Proposition~\ref{prop:oneband} (since $N_\ell(s_0) \ge \lfloor 8s_0/25\rfloor \ge 24$, all petals are nonempty, and $Tw = \eta(T)$). Write $\beta_T := \Pp(\mathcal{B}_T)$ and $H(S) := \Pp(\mathcal{B}_T \mid S_0 = S)$ for $S \subseteq Q(T)$; then $g_T(\prod_{p\in S} p) = H(S)/\beta_T$, so~\eqref{eq:L2} reduces to proving $\beta_T \gg w^2$ and $\E_{\mu_{Q(T)}}[H(S)^2] \ll w^4$.
 
-\subsection*{First moment: $\beta \gg w^2$}
-Couple the categorical five-state law with independent Poisson counts of means $h_p$ for each active label $\ell \in \{c,x,y,z\}$ at each $p \in Q(T)$; the total variation distance is $O(\sum_{p \in Q(T)} h_p^2) = O(e^{-T^\theta}) = o(w^2)$. For each label $\ell$, the tail $s > s_0$ has intensity clock $\Lambda(t) = t/3 + o(1)$ for $0 \le t \le \lambda - s_0$ by~\eqref{eq:prime-mass}. Since $3\alpha < 1$, the strong law for a unit-rate Poisson process $\Pi$ yields an absolute integer $b \ge 1$ such that $\Pp(\Pi(v) + b \ge 3\alpha v + 1 \text{ for all } v \ge 0) \ge 99/100$. Moreover, the expected total normalized weight of all four tails $s > s_0$ is $\ll \frac{1}{T}\sum_{p \le \exp(Te^{-s_0})} \frac{\log p}{p} \ll e^{-s_0}$. Fix $s_0 \ge 75$ large enough that the tail weight is $\le 1/200$ with probability $\ge 99/100$ and $m_0 e^{1-s_0} < 1/200$ where $m_0 := \lceil \alpha s_0 + b \rceil$. Then all four tail count bounds and the tail weight bound hold simultaneously with probability $\ge 19/20$.
+\subsection*{First moment: \texorpdfstring{$\beta_T \gg w^2$}{lower bound for beta}}
+Couple the categorical five-state law with independent Poisson counts of means $h_p$ for each active label $\ell \in \{c_0,x,y,z\}$ at each $p \in Q(T)$; the total variation distance is $O(\sum_{p \in Q(T)} h_p^2) = O(e^{-T^\theta}) = o(w^2)$. For each label $\ell$, the tail count at depth $s_0 + t$ ($0 \le t \le \lambda - s_0$) has the law of $\Pi_\ell(\Lambda(t))$ for an independent unit-rate Poisson process $\Pi_\ell$, with intensity clock $\Lambda(t) = t/3 + o(1)$ uniformly by~\eqref{eq:prime-mass} (taking $T_*$ large enough that $|\Lambda(t) - t/3| < 1/(3\alpha)$). Since $3\alpha < 1$, the strong law yields an absolute integer $b \ge 1$ such that $\Pp(\Pi_\ell(v) + b \ge 3\alpha v + 1 \text{ for all } v \ge 0) \ge 99/100$. Moreover, the expected total normalized weight of all four tails $s > s_0$ is $\ll \frac{1}{T}\sum_{p \le \exp(Te^{-s_0})} \frac{\log p}{p} \ll e^{-s_0}$. Fix $s_0 \ge 75$ large enough that the tail weight is $\le 1/200$ with probability $\ge 99/100$ and $m_0 e^{1-s_0} < 1/200$ where $m_0 := \lceil \alpha s_0 + b \rceil$. By a union bound ($1 - 4/100 - 1/100 = 19/20$), all four tail count bounds and the tail weight bound hold simultaneously with probability $\ge 19/20$.
 
-On the disjoint top region $s \le s_0$, require: (i)~exactly $m_0$ points per label in $s \in [s_0 - 1, s_0]$; (ii)~one $z$-anchor with $u_z \in [0.49, 0.51]$ and no other $c$- or $z$-points at depth $\le s_0$; and (iii)~for $\ell \in \{x,y\}$, no points in $s \le s_0$ outside $[s_0 - 1, s_0] \cup \{u \in [0.45, 0.55]\}$. By~\eqref{eq:prime-mass} and independence of disjoint prime regions, this configuration has probability $\gg_{s_0} 1$ independently of the tails and independently of the $x,y$-counts in $u \in [0.45, 0.55]$. On this event, the exposed masses $E_x, E_y, E_z$ from $[s_0-1, s_0]$ and the tails each lie in $[0, 1/100]$, so $u_z + E_z - E_\ell \in [0.48, 0.52]$ for $\ell \in \{x,y\}$. Conditioned on these exposures, requiring for each $\ell \in \{x,y\}$ a single point within $w/4$ of $u_z + E_z - E_\ell$ and no other point in $[0.45, 0.55]$ uses independent disjoint Poisson regions and has probability $\gg w$ each by~\eqref{eq:prime-mass}. This yields $B_T$ with probability $\gg w^2$; transferring back to the five-state law gives $\beta \gg w^2$.
+In the Poisson model on the disjoint top region $s \le s_0$, require: (i)~exactly $m_0$ points per label in the buffer $s \in [s_0 - 1, s_0]$; (ii)~exactly one $z$-point and no $c_0$-point at depth $s < s_0 - 1$, the $z$-point having $u_z \in [0.49, 0.51]$; and (iii)~for $\ell \in \{x,y\}$, no points at depth $s < s_0 - 1$ outside $\{u \in [0.45, 0.55]\}$. By~\eqref{eq:prime-mass} and independence of disjoint Poisson regions, this configuration has probability $\gg_{s_0} 1$ independently of the tails and independently of the $x,y$-counts in $u \in [0.45, 0.55]$. On this event, the exposed masses $E_x, E_y, E_z$ from $[s_0-1, s_0]$ and the tails each lie in $[0, 1/100]$, so $u_z + E_z - E_\ell \in [0.48, 0.52]$ for $\ell \in \{x,y\}$. Conditioned on these exposures, requiring for each $\ell \in \{x,y\}$ a single point within $w/4$ of $u_z + E_z - E_\ell$ and no other point in $[0.45, 0.55]$ uses independent disjoint Poisson regions and has probability $\gg w$ each by~\eqref{eq:prime-mass}. This yields pairwise differences at most $w/2 \le w$, while $m_0 + \Pi_\ell(\Lambda(t)) \ge \alpha s_0 + 3\alpha \Lambda(t) + 1 \ge \alpha(s_0 + t)$ gives all profile bounds. Thus $\mathcal{B}_T$ holds with probability $\gg w^2$; transferring back to the five-state law gives $\beta_T \gg w^2$.
 
-\subsection*{Second moment: $\E[H(S)^2] \ll w^4$}
-Sample $S \sim \mu_{Q(T)}$ (the root $q_0 = c \cup y \cup z$) and two independent conditional completions. Given $S$, each $p \in S$ receives a uniform label in $\{c,y,z\}$ in each completion; let $\xi_p \in \{-1,0,1\}^2$ record its signed contributions to $U_y - U_z$ in the two completions (uniform over the $9$ values in $\{-1,0,1\}^2$, independent across $p \in S$). Both completions satisfying $B_T$ implies
+\subsection*{Second moment: \texorpdfstring{$\E[H(S)^2] \ll w^4$}{upper bound for second moment}}
+Sample $S \sim \mu_{Q(T)}$ (the root support $S_0 = C \cup Y \cup Z$) and two independent conditional completions, and write $N_S(s) := \#\{p \in S : s_p \le s\}$. Given $S$, each $p \in S$ receives a uniform label in $\{c_0,y,z\}$ in each completion; let $\xi_p \in \{-1,0,1\}^2$ record its signed contributions to $U_y - U_z$ in the two completions (uniform over the $9$ values in $\{-1,0,1\}^2$, independent across $p \in S$). Since $N_S(s) = N_{c_0}(s) + N_y(s) + N_z(s) \ge 3\lfloor\alpha s\rfloor \ge as$ on $\mathcal{B}_T$, both completions satisfying $\mathcal{B}_T$ implies
 \begin{equation}\label{eq:root-cond}
   N_S(s) \ge as \quad (s_0 \le s \le \lambda),
   \qquad
   \sum_{p \in S} u_p \xi_p \in [-w, w]^2.
 \end{equation}
-We bound the probability of~\eqref{eq:root-cond} by $O(w^2)$. Order $S$ in decreasing weight $u_{(1)} > u_{(2)} > \cdots > u_{(|S|)}$; then $|S| \ge a\lambda$. For any rank $i \le |S|$, if $(i+1)/a \le \lambda$ then $N_S(s) \ge as$ just before the depth of $u_{(i)}$ forces $u_{(i)} \ge \exp(-\max(s_0, (i+1)/a))$, while if $(i+1)/a > \lambda$ then $u_{(i)} > T^{\theta-1} = e^{-\lambda} > \exp(-(i+1)/a)$ automatically. Hence $u_{(i)} \ge d_i := \exp(-\max(s_0, (i+1)/a))$ for every $i \le |S|$. Since $e^{1/a} < 3$ and $a(1-\theta)\log 3 > 1$, we have $\sum_{i \ge 1} 3^{-i}/d_i < \infty$ and $3^{-a\lambda} = o(w)$.
+We bound the probability of~\eqref{eq:root-cond} by $O(w^2)$. Order $S$ in decreasing weight $u_{(1)} > u_{(2)} > \cdots > u_{(|S|)}$; then $|S| \ge a\lambda$. For any rank $i \le |S|$, if $(i+1)/a \le \lambda$, put $s := \max(s_0, (i+1)/a) \le \lambda$; then $N_S(s) \ge as \ge i+1$, so $u_{(i)} \ge e^{-s}$. If $(i+1)/a > \lambda$, then $u_{(i)} > T^{\theta-1} = e^{-\lambda} > \exp(-(i+1)/a)$ automatically. Hence $u_{(i)} \ge d_i := \exp(-\max(s_0, (i+1)/a))$ for every $i \le |S|$. Since $e^{1/a} < 3$ and $a(1-\theta)\log 3 > 1$, we have $\sum_{i \ge 1} 3^{-i}/d_i < \infty$ and $3^{-a\lambda} = o(w)$.
 
 \begin{itemize}
-  \item \emph{Rank-2 marks:} Let $i$ be the first rank with $\xi_{(i)} \ne 0$, and $j > i$ the first rank with $\xi_{(j)} \notin \R\xi_{(i)}$. For fixed support size $n$, the probability of the abstract mark string is $9^{-(i-1)}\cdot \frac{8}{9}\cdot 3^{-(j-1-i)}\cdot \frac{6}{9} = 16 \cdot 3^{-i-j}$. Deleting the two pivot primes leaves a residual support $A$ whose remaining primes preserve their relative order, so for fixed $A$, ranks $(i,j)$, and abstract mark string, the remaining marked sum is fixed and inverting the $2\times 2$ pivot matrix (whose entries are in $\{-1,0,1\}$ with $|\det| \in \{1,2\}$) restricts each pivot weight $u_p, u_q$ to an interval of length $O(w)$ in $[d_i, 1]$ and $[d_j, 1]$ respectively. Since $\mu_{Q(T)}(A \cup \{p,q\}) = \mu_{Q(T)}(A)/(pq)$ for distinct $p,q \notin A$, summing $1/(pq)$ over these intervals via~\eqref{eq:prime-mass} gives $O(w^2/(d_i d_j))$, and summing over $A$ and $(i,j)$ yields $O(w^2 \sum_{i<j} 3^{-i-j}/(d_i d_j)) = O(w^2)$.
-  \item \emph{Rank-1 marks:} Deleting the first nonzero pivot at rank $i$ has abstract mark-string probability $8\cdot 3^{-n-i}$ and insertion sum $O(w/d_i)$. Summing over $n \ge a\lambda$ and $i \le n$ gives $O(w\,3^{-a\lambda}) = o(w^2)$.
+  \item \emph{Rank-2 marks:} Conditional on $|S| = n$, the event that the first nonzero mark occurs at rank~$i$ and the first mark outside $\R\xi_{(i)}$ occurs at rank~$j > i$ has total probability $9^{-(i-1)}\cdot \frac{8}{9}\cdot 3^{-(j-1-i)}\cdot \frac{6}{9} = 16 \cdot 3^{-i-j}$. Fix any particular eligible abstract mark string (which has probability $9^{-n}$). Deleting the two pivot primes leaves a residual support $A$ whose remaining primes preserve their relative order, so for fixed $A$ and $(i,j)$ the remaining marked sum is fixed and inverting the $2\times 2$ pivot matrix (entries in $\{-1,0,1\}$, $|\det| \in \{1,2\}$) restricts each pivot weight $u_p, u_q$ to an interval of length $O(w)$ in $[d_i, 1]$ and $[d_j, 1]$ respectively. Since $\mu_{Q(T)}(A \cup \{p,q\}) = \mu_{Q(T)}(A)/(pq)$ for distinct $p,q \notin A$, summing $1/(pq)$ over these intervals via~\eqref{eq:prime-mass} gives $O(w^2/(d_i d_j))$. Summing $9^{-n}$ over all eligible mark strings with pivot ranks $(i,j)$, then over $A$ and $1 \le i < j$, yields $O(w^2 \sum_{i<j} 3^{-i-j}/(d_i d_j)) = O(w^2)$.
+  \item \emph{Rank-1 marks:} Conditional on $|S| = n$, the event that the marks have rank~$1$ with first nonzero mark at rank~$i$ has total probability $8\cdot 3^{-n-i}$. Fixing an eligible string and deleting the pivot at rank~$i$, one nonzero coordinate of the pivot restricts $u_p$ to an interval of length $O(w)$ in $[d_i, 1]$, giving an insertion sum $O(w/d_i)$. Summing over residual supports $A$ of size $n - 1$ (total $\mu_{Q(T)}$-mass at most~$1$ for each~$n$), over all eligible strings, and over $n \ge a\lambda$ and $i \le n$ gives $O(w\,3^{-a\lambda}) = o(w^2)$.
   \item \emph{Rank-0 marks:} Probability at most $9^{-a\lambda} = o(w^2)$.
 \end{itemize}
 
-Finally, conditioned on $S$ and its marks, the two missing $x$-petals are independent, each including $p \in Q(T) \setminus S$ independently with probability $h_p/(1-3h_p) = 1/(3p)$. A completion satisfying $B_T$ has $U_x$ in an interval of length $2w$ determined by $U_y, U_z$ and has at least one $x$-prime with $u_p \ge e^{-s_0}$ (since $N_x(s_0) \ge 24$). Summing over any such top prime as a witness, deleting it, and summing its insertion odds $\frac{1/(3p)}{1 - 1/(3p)} = \frac{1}{3p-1}$ over the interval of length $2w$ in $[e^{-s_0}, 1]$ gives conditional probability $O(w)$ by~\eqref{eq:prime-mass}. Multiplying the two independent conditional bounds $O(w) \cdot O(w)$ by the $O(w^2)$ probability of~\eqref{eq:root-cond} yields $\E[H(S)^2] \ll w^4$, completing the proof of Proposition~\ref{prop:oneband}.
+Finally, conditioned on $S$ and its marks, the two missing $x$-petals are independent, each including $p \in Q(T) \setminus S$ independently with probability $h_p/(1-3h_p) = 1/(3p)$. On~\eqref{eq:root-cond}, a completion satisfying $\mathcal{B}_T$ has $U_x \in [U_y - w, U_y + w] \cap [U_z - w, U_z + w]$ (an interval of length at most $2w$) and has at least one $x$-prime with $u_p \ge e^{-s_0}$ (since $N_x(s_0) \ge 24$). Summing over any such top prime as a witness, deleting it (which shifts the interval by the residual $x$-weight and intersects with $[e^{-s_0}, 1]$), and summing its insertion odds $\frac{1/(3p)}{1 - 1/(3p)} = \frac{1}{3p-1}$ over an interval of length at most $2w$ in $[e^{-s_0}, 1]$ gives conditional probability $O(w)$ by~\eqref{eq:prime-mass}. Multiplying the two independent conditional bounds $O(w) \cdot O(w)$ by the $O(w^2)$ probability of~\eqref{eq:root-cond} yields $\E[H(S)^2] \ll w^4$, completing the proof of Proposition~\ref{prop:oneband}.
 
-\section{Lean 4 formalization}\label{sec:lean}
+\section{Lean 4 verification}\label{sec:lean}
 
-The core finite theorems of Sections~\ref{sec:completion}, \ref{sec:cubes}, and~\ref{sec:sieve}---specifically the pair-product LCM-triangle characterization, exact-marginal truncation and constant-triple completion (Lemma~\ref{lem:completion}), random-dimension cap-set averaging with the min-vertex moving cutoff (Proposition~\ref{prop:capacity}), and the fibre summation-by-parts transfer (Proposition~\ref{prop:sieve})---have been formalized in Lean~4 (Mathlib v4.36.0) with zero \texttt{sorry} and only the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+The accompanying file \texttt{Erdos536.lean} (Lean~4 and Mathlib~\texttt{v4.36.0}) checks the following finite-support components of Sections~\ref{sec:completion}--\ref{sec:sieve}, without \texttt{sorry} or warnings and using only the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}
+  \item \texttt{isLcmTriangle\_\allowbreak pair\_products}, \texttt{isLcmTriangle\_\allowbreak mul\_left}, \texttt{LcmTriangleFree.\allowbreak image\_mul\_left}, and \texttt{isLcmTriangle\_\allowbreak band\_products}: pair products of pairwise coprime $x,y,z > 1$ form LCM-triangles, the LCM-triangle predicate is invariant under positive scaling, and affine lines in band-product cubes yield LCM-triangles.
+  \item \texttt{completeTripleWeights\_\allowbreak spec}: the truncation and constant-triple completion of Lemma~\ref{lem:completion} on a finite type, taking $\mu/2 \le \gamma$, symmetry, and the $L^2$ bound as hypotheses.
+  \item \texttt{finite\_completed\_\allowbreak bands\_capacity}: the finite-support analogue of Proposition~\ref{prop:capacity}, bounding the finite capacity by $3e^B \prod_i(1 - a_i(1-\kappa))$ with the Ellenberg--Gijswijt cap-set bound (\texttt{CapSetBound}) and the log-range bound as explicit hypotheses.
+  \item \texttt{fibreSum\_eq\_\allowbreak sum\_increments} and \texttt{fibreSum\_le\_\allowbreak of\_nat\_div}: the fibre summation-by-parts exchange of Proposition~\ref{prop:sieve}, taking the uniform rough-number bound~\eqref{eq:bonf} as a hypothesis.
+\end{itemize}
+The passage from finite supports to the full prime monoid~$\cM_P$, the squarefree domination $\prod_{p\in Q}(1-p^{-2}) \ge 1/2$, Ellenberg--Gijswijt, the Bonferroni and Markov estimates of Proposition~\ref{prop:sieve}, Proposition~\ref{prop:oneband}, the band placement of Section~\ref{sec:placement}, and the asymptotic Theorem~\ref{thm:main} are proved in the paper and are not formalized in \texttt{Erdos536.lean}.
 
 \begin{thebibliography}{99}
 
@@ -311,10 +337,20 @@ T.~F. Bloom,
 \emph{Erd\H{o}s Problem \#536},
 \url{https://www.erdosproblems.com/536}, accessed December 2026.
 
+\bibitem{Bloom536Thread}
+T.~F. Bloom (ed.),
+\emph{Erd\H{o}s Problem \#536 --- Discussion thread},
+\url{https://www.erdosproblems.com/forum/thread/536}, accessed December 2026.
+
 \bibitem{EG17}
 J.~S. Ellenberg and D.~Gijswijt,
 \emph{On large subsets of $\F_q^n$ with no three-term arithmetic progression},
 Ann.\ of Math.\ (2) \textbf{185} (2017), 339--343.
+
+\bibitem{Er62}
+P.~Erd\H{o}s,
+\emph{Some remarks on number theory, III},
+Mat.\ Lapok \textbf{13} (1962), 28--38.
 
 \bibitem{Er64}
 P.~Erd\H{o}s,
@@ -333,15 +369,15 @@ P.~Erd\H{o}s,
 in \emph{A Survey of Combinatorial Theory},
 North-Holland, Amsterdam, 1973, pp.~117--138.
 
-\bibitem{HT88}
-R.~R. Hall and G.~Tenenbaum,
-\emph{Divisors},
-Cambridge Tracts in Mathematics \textbf{90}, Cambridge Univ.\ Press, 1988.
+\bibitem{MV07}
+H.~L. Montgomery and R.~C. Vaughan,
+\emph{Multiplicative Number Theory I: Classical Theory},
+Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge Univ.\ Press, 2007.
 
-\bibitem{MT84}
-H.~Maier and G.~Tenenbaum,
-\emph{On the set of divisors of an integer},
-Invent.\ Math.\ \textbf{76} (1984), 121--128.
+\bibitem{Stef92}
+A.~Stef,
+\emph{L'ensemble exceptionnel dans la conjecture d'Erd\H{o}s concernant la proximit\'e des diviseurs},
+Th\`ese de doctorat, Universit\'e Nancy~1, 1992.
 
 \bibitem{TZ25}
 Q.~Tang and S.~Zhang,
@@ -351,8 +387,8 @@ arXiv:2512.20055, 2025.
 \bibitem{Wang26}
 S.~Wang,
 \emph{A proposed complete solution to Erd\H{o}s Problem 536},
-manuscript and Lean~4 formalization,
-\url{https://github.com/ShouqiaoW/erdos/tree/main/536}, July 2026.
+manuscript and companion Lean~4 development,
+\href{https://github.com/ShouqiaoW/erdos/tree/main/536}{github.com/ShouqiaoW/erdos/tree/main/536}, July 2026.
 
 \end{thebibliography}
 
